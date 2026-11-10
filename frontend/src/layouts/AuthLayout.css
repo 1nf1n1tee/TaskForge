@@ -1,0 +1,238 @@
+
+.auth-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f5efe4;
+    color: #17283a;
+}
+
+/* Left branding section */
+
+.auth-brand-panel {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 60px;
+    background:
+        radial-gradient(ellipse at 20% 15%, rgba(255,255,255,0.9), transparent 45%),
+        linear-gradient(135deg, #eee4d3, #e6d7c1 65%, #d9c5a8);
+}
+
+.auth-brand-panel::before,
+.auth-brand-panel::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+}
+
+.auth-brand-panel::before {
+    inset: 22px;
+    border: 1px solid rgba(157, 116, 58, 0.24);
+}
+
+.auth-brand-panel::after {
+    width: 480px;
+    height: 480px;
+    border: 1px solid rgba(157, 116, 58, 0.12);
+    border-radius: 50%;
+}
+
+.brand-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+}
+
+.brand-crest {
+    width: 76px;
+    height: 88px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid #a77b3e;
+    color: #9b7139;
+    clip-path: polygon(50% 0, 100% 18%, 94% 72%, 50% 100%, 6% 72%, 0 18%);
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.brand-crest span {
+    font-family: Georgia, serif;
+    font-size: 36px;
+}
+
+.brand-name {
+    margin: 0;
+    color: #17283a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(48px, 5vw, 72px);
+    font-weight: 400;
+    letter-spacing: -2px;
+}
+
+.brand-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 25px auto;
+}
+
+.brand-divider span {
+    width: 75px;
+    height: 1px;
+    background: #b38a51;
+}
+
+.brand-divider i {
+    width: 7px;
+    height: 7px;
+    background: #a77b3e;
+    transform: rotate(45deg);
+}
+
+.brand-decoration {
+    width: 220px;
+    height: 220px;
+    margin: 48px auto 35px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(157, 116, 58, 0.3);
+    border-radius: 50%;
+}
+
+.decoration-frame {
+    width: 155px;
+    height: 155px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(157, 116, 58, 0.45);
+    transform: rotate(45deg);
+}
+
+.decoration-inner {
+    width: 125px;
+    height: 125px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(157, 116, 58, 0.3);
+}
+
+.decoration-letter {
+    color: rgba(157, 116, 58, 0.65);
+    font-family: Georgia, serif;
+    font-size: 76px;
+    transform: rotate(-45deg);
+}
+
+.brand-caption {
+    color: #80633e;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.brand-caption span {
+    padding: 0 8px;
+    color: #b18a51;
+}
+
+.brand-footer {
+    position: absolute;
+    z-index: 1;
+    bottom: 45px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    color: #8c7556;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* Right form section */
+
+.auth-form-panel {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+    background: #faf7f0;
+}
+
+.auth-form-wrapper {
+    width: 100%;
+    max-width: 430px;
+}
+
+@media (max-width: 850px) {
+    .auth-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-brand-panel {
+        min-height: 260px;
+        padding: 40px 20px;
+    }
+
+    .brand-crest {
+        width: 55px;
+        height: 65px;
+        margin-bottom: 12px;
+    }
+
+    .brand-crest span {
+        font-size: 27px;
+    }
+
+    .brand-name {
+        font-size: 48px;
+    }
+
+    .brand-divider {
+        margin: 15px auto;
+    }
+
+    .brand-decoration {
+        display: none;
+    }
+
+    .brand-footer {
+        display: none;
+    }
+
+    .auth-form-panel {
+        min-height: auto;
+        padding: 55px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-brand-panel::before {
+        inset: 12px;
+    }
+
+    .auth-brand-panel {
+        min-height: 220px;
+    }
+
+    .brand-name {
+        font-size: 42px;
+    }
+
+    .brand-caption {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .auth-form-panel {
+        padding: 40px 22px;
+    }
+}

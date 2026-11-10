@@ -2,6 +2,7 @@
 import { Routes, Route } from "react-router-dom";
 
 import DashboardLayout from "./layouts/DashboardLayout";
+import AuthLayout from "./layouts/AuthLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import Dashboard from "./pages/Dashboard";
@@ -11,13 +12,8 @@ import Team from "./pages/Team";
 import Profile from "./pages/Profile";
 import BackendTest from "./pages/BackendTest";
 
-function Login() {
-    return <div className="page-container"><h1>Login page coming soon</h1></div>;
-}
-
-function Register() {
-    return <div className="page-container"><h1>Register page coming soon</h1></div>;
-}
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 function NotFound() {
     return (
@@ -30,11 +26,13 @@ function NotFound() {
 export default function App() {
     return (
         <Routes>
-            {/* Public routes */}
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
+            {/* Public authentication pages */}
+            <Route element={<AuthLayout />}>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+            </Route>
 
-            {/* Protected routes */}
+            {/* Protected application pages */}
             <Route element={<ProtectedRoute />}>
                 <Route element={<DashboardLayout />}>
                     <Route path="/" element={<Dashboard />} />
